@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f47b20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shippuden">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Shippuden sin relleno</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8f0,#14110f);--ink:light-dark(#1d1a2e,#f5ede4);--mut:light-dark(#5b5568,#b5aba0);
+--or:#f47b20;--orInk:#1d1a2e;--card:light-dark(#ffffff,#1f1b18);--line:light-dark(#ecdccb,#3a322b);
+--c:light-dark(#1d1a2e,#f5ede4);--f:light-dark(#e9dccd,#3b332c);--n:#2a7de1;--m:#c79a1e;--w:#f47b20}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Dela Gothic One",Inter,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,select,input{font:inherit;font-size:16px}
+button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--orInk);background:transparent;color:inherit;cursor:pointer;font-weight:700}
+button:focus-visible,select:focus-visible,input:focus-visible,.cell:focus-visible{outline:3px solid var(--n);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--or);color:var(--orInk)}
+header .wrap{padding-block:calc(24px + env(safe-area-inset-top)) 28px;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));display:grid;gap:20px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
+@media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;grid-column:1/-1}
+.top h1{font-size:clamp(26px,4vw,40px)}
+.top select{min-height:44px;border-radius:10px;border:2px solid var(--orInk);background:#fff3e6;color:var(--orInk);padding:0 10px}
+.next small{display:block;font-weight:700;font-size:14px}
+.next .big{font-size:clamp(44px,8vw,84px);margin:4px 0 6px}
+.next p{margin:0 0 14px;font-weight:600}
+.next .ttl{font-size:clamp(18px,2.6vw,24px);font-weight:700;margin:0 0 6px}
+.ptitle{flex:1 1 100%;display:flex;gap:8px;flex-wrap:wrap}.ptitle input{flex:1 1 220px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+#imp{width:100%;min-height:200px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font:14px/1.4 ui-monospace,monospace}
+.jump{background:var(--orInk);color:#fff;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-weight:600}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.acts .pri{background:var(--orInk);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:#fff3e6;border-radius:12px;padding:12px}
+.stat b{display:block;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:clamp(22px,3.4vw,32px);line-height:1.1}
+.stat span{font-size:13px;font-weight:600}
+.bar{grid-column:1/-1;height:12px;background:#fff3e6;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--orInk);width:0;transition:width .4s}
+main .wrap{padding-block:28px}
+section{margin-bottom:36px}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:10px}
+.lead{color:var(--mut);margin:0 0 14px;max-width:70ch}
+.map{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px}
+@media(max-width:600px){.map{grid-template-columns:repeat(20,minmax(0,1fr));gap:2px}}
+.cell{aspect-ratio:1;border-radius:3px;background:var(--c);border:0;padding:0;min-height:0;cursor:pointer;position:relative}
+.cell.f{background:var(--f)}.cell.n{background:var(--n)}.cell.m{background:var(--m)}
+.cell.w{background:var(--w)}.cell.f.w{background:var(--f);opacity:.5}
+.cell.sel{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--n)}
+.cell.nx{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--or)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin-top:12px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--k)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.panel .big{font-size:28px}
+.panel select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px}
+.panel button{border-color:var(--ink)}
+.chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--line)}
+.chip.c{background:var(--c);color:var(--bg)}.chip.n{background:var(--n);color:#fff}.chip.m{background:var(--m);color:#1d1a2e}
+.arcs{display:grid;gap:8px}
+.arc{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.arc.f{background:transparent;border-style:dashed;color:var(--mut)}
+.arc .rg{font-weight:700;font-variant-numeric:tabular-nums}
+.arc .pb{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.arc .pb i{display:block;height:100%;background:var(--or)}
+.arc .nm{font-weight:600}
+.arc small{color:var(--mut)}
+.skips{display:flex;flex-wrap:wrap;gap:8px}
+.skips div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
+.skips b{color:var(--or)}
+.opts{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:14px}
+.opts label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:var(--or)}
+.note{font-size:14px;color:var(--mut);max-width:75ch}
+footer{border-top:1px solid var(--line)}
+footer .wrap{padding-block:20px calc(20px + env(safe-area-inset-bottom));display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer button{border-color:var(--ink)}
+#sync{font-size:13px;color:var(--mut)}
+dialog{border:0;border-radius:14px;background:var(--card);color:var(--ink);max-width:420px;width:calc(100% - 32px)}
+dialog input{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;margin:10px 0}
+dialog .acts button{border-color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><h1>Shippuden sin relleno</h1>
+    <select id="prof" aria-label="Perfil"></select></div>
+  <div class="next">
+    <small id="nxArc">Siguiente episodio</small>
+    <div class="big" id="nxNum">Ep. 1</div>
+    <p id="nxTitle" class="ttl"></p>
+    <p id="nxType">Canon</p>
+    <div class="jump" id="jump" hidden></div>
+    <div class="acts">
+      <button class="pri" id="bWatch">Marcar como visto</button>
+      <button id="bUndo" disabled>Deshacer</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="sDone">0</b><span>vistos de los que importan</span></div>
+    <div class="stat"><b id="sLeft">0</b><span>por ver</span></div>
+    <div class="stat"><b id="sHrs">0 h</b><span>restantes (≈23 min c/u)</span></div>
+    <div class="bar"><i id="bar"></i></div>
+  </div>
+</div></header>
+
+<main><div class="wrap">
+<section>
+  <h2>Los 500 episodios</h2>
+  <p class="lead">Cada cuadro es un episodio. Toca uno para verlo, marcarlo o corregir su tipo.</p>
+  <div class="opts">
+    <label hidden><input type="checkbox" id="oNov" checked> Ver novelas</label>
+    <label><input type="checkbox" id="oMix" checked> Ver episodios mixtos (canon con partes de relleno)</label>
+  </div>
+  <div class="map" id="map"></div>
+  <div class="key">
+    <span style="--k:var(--c)">Canon (manga)</span>
+    <span style="--k:var(--m)">Mixto</span>
+    <span style="--k:var(--f)">Relleno</span>
+    <span style="--k:var(--w)">Visto</span>
+  </div>
+  <div class="panel" id="panel">
+    <span class="big" id="pNum">Ep. 1</span>
+    <span class="chip" id="pChip">Canon</span>
+    <span id="pArc"></span>
+    <select id="pType" aria-label="Tipo de episodio">
+      <option value="c">Canon</option><option value="n">Novela</option><option value="m">Mixto</option><option value="f">Relleno</option>
+    </select>
+    <button id="pToggle">Marcar visto</button>
+    <button id="pUpTo">Marcar todo hasta aquí</button>
+    <div class="ptitle"><input id="pTitle" placeholder="Título del episodio" aria-label="Título del episodio" maxlength="120"><button id="pSaveT">Guardar título</button></div>
+  </div>
+</section>
+
+<section>
+  <h2>Arcos</h2>
+  <div class="arcs" id="arcs"></div>
+</section>
+
+<section>
+  <h2>Saltos</h2>
+  <p class="lead">Al terminar el episodio de la izquierda, pasa directo al de la derecha.</p>
+  <div class="skips" id="skips"></div>
+</section>
+
+<p class="note">Clasificación y títulos (en inglés) tomados de <a href="https://www.animefillerlist.com/shows/naruto-shippuden">Anime Filler List</a>, consultada el 11/12/2026. El episodio 28, “anime canon”, cuenta como canon. Si quieres cambiar el tipo o el título de un episodio, hazlo en el panel de arriba; el cambio queda guardado.</p>
+</div></main>
+
+<footer><div class="wrap">
+  <span id="sync">Guardado en este dispositivo</span>
+  <div class="acts"><button id="bBak">Copiar respaldo</button><button id="bRes">Restaurar respaldo</button><button id="bImp">Importar títulos</button><button id="bNew">Nuevo perfil</button><button id="bReset">Reiniciar progreso</button></div>
+</div></footer>
+
+<dialog id="dImp"><form method="dialog"><h2 style="font-size:22px">Importar títulos</h2><p class="note">Pega una línea por episodio que empiece con su número, por ejemplo: <code>1 Regreso a casa</code> o <code>2. El Akatsuki entra en acción</code>. Se reemplazan solo los episodios que pegues.</p><textarea id="imp"></textarea><div class="acts"><button value="ok">Importar</button><button value="no" type="button" id="iNo">Cancelar</button></div></form></dialog>
+<dialog id="dRes"><form method="dialog"><h2 style="font-size:22px">Restaurar respaldo</h2><p class="note">Pega el texto que copiaste con “Copiar respaldo”. Reemplaza todo el progreso de este dispositivo.</p><textarea id="resT" style="width:100%;min-height:160px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font:14px/1.4 ui-monospace,monospace"></textarea><div class="acts"><button value="ok">Restaurar</button><button value="no" type="button" id="rNo">Cancelar</button></div></form></dialog>
+<dialog id="dlg"><form method="dialog" id="dlgF">
+  <h2 id="dT" style="font-size:22px"></h2>
+  <p id="dP" class="note"></p>
+  <input id="dIn" maxlength="30" autocomplete="off">
+  <div class="acts"><button value="ok" id="dOk">Aceptar</button><button value="no" type="button" id="dNo">Cancelar</button></div>
+</form></dialog>
+
+<script>
+{
+const N=500;
+const FILLER=[[57,71],[91,112],[144,151],[170,171],[176,196],[223,242],[257,260],[271,271],[279,281],[284,295],[303,320],[347,361],[376,377],[388,390],[394,413],[416,417],[422,423],[427,450],[464,468],[480,483]];
+const NOVEL=[];
+const MIXED=[[1,19],[24,25],[45,45],[49,50],[54,54],[56,56],[89,90],[113,113],[115,115],[127,128],[213,213],[254,254],[296,296],[324,324],[327,328],[330,331],[338,338],[346,346],[362,362],[385,386],[415,415],[419,419],[426,426],[451,458],[460,462],[469,469],[471,472],[478,479]];
+const ARCS=[
+[1,32,"Rescate del Kazekage"],[33,53,"Puente Tenchi"],[54,71,"Los Doce Ninjas Guardianes"],
+[72,88,"Supresión de Akatsuki (Hidan y Kakuzu)"],[89,112,"Aparición del Tres Colas"],
+[113,143,"Hebi, Jiraiya e Itachi"],[144,151,"Seis Colas desatado"],[152,169,"Invasión de Pain"],
+[170,171,"El legado del Cuarto Hokage"],[172,196,"Inicio de la Cumbre / Instructor novato"],
+[197,222,"Cumbre de los Cinco Kage"],[223,242,"Vida en el barco"],[243,256,"Isla Tortuga: control del Nueve Colas"],
+[257,260,"Naruto y Bee"],[261,302,"Cuarta Gran Guerra Ninja: comienzo"],[303,320,"Fantasmas del pasado (relleno)"],
+[321,346,"Guerra: Kabuto, Obito y los Hokage"],[347,361,"Kakashi, sombra de ANBU"],
+[362,393,"Guerra: Madara y Kaguya"],[394,413,"Nuevos exámenes Chunin (relleno)"],
+[414,426,"Kaguya y el final de la guerra"],[427,450,"El mundo de los sueños (relleno)"],
+[451,458,"La historia de Itachi (novela)"],[459,479,"Naruto vs Sasuke y desenlace"],
+[480,483,"Infancia de Naruto"],[484,488,"Sasuke Shinden (novela)"],
+[489,493,"Shikamaru Hiden (novela)"],[494,500,"Konoha Hiden: la boda (novela)"]];
+const TITLES={"1":"Homecoming","2":"The Akatsuki Makes Its Move","3":"The Results of Training","4":"The Jinchuriki of the Sand","5":"The Kazekage Stands Tall","6":"Mission Cleared","7":"Run, Kankuro","8":"Team Kakashi, Deployed","9":"The Jinchuriki's Tears","10":"Sealing Jutsu: Nine Phantom Dragons","11":"The Medical Ninja's Student","12":"The Retired Granny's Determination","13":"A Meeting With Destiny","14":"Naruto's Growth","15":"The Secret Weapon is Called....","16":"The Secret of Jinchuriki","17":"The Death of Gaara!","18":"Charge Tactic! Button Hook Entry!!","19":"Traps Activate! Team Guy's Enemies","20":"Hiruko vs. Two Kunoichi!","21":"Sasori's Real Face","22":"Chiyo's Secret Skills","23":"Father and Mother","24":"The Third Kazekage","25":"Three Minutes Between Life and Death","26":"Puppet Fight: 10 vs. 100!","27":"Impossible Dream","28":"Beasts! Alive Again!","29":"Kakashi Enlightened!","30":"Aesthetics of an Instant","31":"The Legacy!","32":"Return of the Kazekage","33":"The New Target","34":"Formation! New Team Kakashi!","35":"An Unnecessary Addition","36":"The Fake Smile","37":"Untitled","38":"Simulation","39":"The Tenchi Bridge","40":"Nine-Tails Unleashed","41":"The Top-Secret Mission Begins","42":"Orochimaru vs. Jinchuriki","43":"Sakura's Tears","44":"The Secret of the Battle!","45":"The Consequences of Betrayal","46":"The Unfinished Page","47":"Infiltration: The Den of the Snake!","48":"Bonds","49":"Something Important...","50":"The Picture Book's Story","51":"Reunion","52":"The Power of the Uchiha","53":"Title","54":"Nightmare","55":"Wind","56":"Squirming","57":"Robbed of Sleep","58":"Loneliness","59":"A New Enemy","60":"Impermanence","61":"Contact","62":"Teammate","63":"The Two Kings","64":"The Jet-Black Signal Fire","65":"Lockdown of Darkness","66":"Revived Souls","67":"Everyone's Struggle to the Death","68":"Moment of Awakening","69":"Despair","70":"Resonance","71":"My Friend","72":"The Quietly Approaching Threat","73":"Akatsuki's Invasion","74":"Under the Starry Sky","75":"The Old Monk's Prayer","76":"The Next Step","77":"Climbing Silver","78":"The Judgment","79":"Unfulfilled Scream","80":"Last Words","81":"Sad News","82":"Team Ten","83":"Target: Locked On","84":"Kakuzu's Abilities","85":"Terrifying Secret","86":"Shikamaru's Genius","87":"When You Curse Someone, You Dig Your Own Grave","88":"Wind Style: Rasen Shuriken!","89":"The Price of Power","90":"A Shinobi's Determination","91":"Orochimaru's Hideout Discovered","92":"Encounter","93":"Connecting Hearts","94":"A Night of Rain","95":"The Two Charms","96":"The Unseeing Enemy","97":"The Labyrinth of Distorted Reflection","98":"The Target Appears","99":"The Rampaging Tailed Beast","100":"Inside the Mist","101":"Everyone's Feelings","102":"Regroup!","103":"The Four-Corner Sealing Barrier","104":"Breaking the Crystal Style","105":"The Battle Over the Barrier","106":"Red Camellia","107":"Strange Bedfellows","108":"Guidepost of the Camellia","109":"Cursed Seal Counterattack","110":"Memory of Guilt","111":"Shattered Promise","112":"A Place to Return To","113":"The Serpent's Pupil","114":"Eye of a Hawk","115":"Zabuza's Blade","116":"Guardian of the Iron Wall","117":"Jugo of the Northern Hideout","118":"Formation!","119":"Kakashi Chronicles: A Boy's Life on the Battlefield, Part 1","120":"Kakashi Chronicles: A Boy's Life on the Battlefield, Part 2","121":"Assemble","122":"The Hunt","123":"Clash!","124":"Art","125":"Disappearance","126":"Twilight","127":"Tales of a Gutsy Ninja ~Jiraiya Ninja Scroll~ Part 1","128":"Tales of a Gutsy Ninja ~Jiraiya Ninja Scroll~ Part 2","129":"Infiltrate! The Village Hidden in the Rain","130":"The Man Who Became God","131":"Honored Sage Mode!","132":"In Attendance, the Six Paths of Pain","133":"The Tale of Jiraiya the Gallant","134":"Banquet Invitation","135":"The Longest Moment...","136":"The Light & Dark of the Mangekyo Sharingan","137":"Amaterasu!","138":"The End","139":"The Mystery of Tobi","140":"Fate","141":"Truth","142":"Battle of Unraikyo","143":"The Eight Tails Vs. Sasuke","144":"Wanderer","145":"Successor of the Forbidden Jutsu","146":"The Successor's Wish","147":"Rogue Ninja's Past","148":"Heir to Darkness","149":"Separation","150":"The Forbidden Jutsu Released","151":"Master and Student","152":"Somber News","153":"Following the Master's Shadow","154":"Decryption","155":"The First Challenge","156":"Surpassing the Master","157":"Assault On the Leaf Village!","158":"Power to Believe","159":"Pain Vs. Kakashi","160":"Mystery of Pain","161":"Surname Is Sarutobi! Given Name, Konohamaru!","162":"Pain to the World","163":"Explosion! Sage Mode","164":"Danger! Sage Mode Limit Reached","165":"Nine Tails, Captured!","166":"Confessions","167":"Planetary Devastation","168":"Fourth Hokage","169":"The Two Students","170":"Big Adventure! The Quest for the Fourth Hokage's Legacy, Part 1","171":"Big Adventure! The Quest for the Fourth Hokage's Legacy, Part 2","172":"Meeting","173":"Origin of Pain","174":"Tale of Naruto Uzumaki","175":"Hero of the Hidden Leaf","176":"Rookie Instructor Iruka","177":"Iruka's Ordeal","178":"Iruka's Decision","179":"Kakashi Hatake, the Jonin in Charge","180":"Inari's Courage Put to the Test","181":"Naruto's School of Revenge","182":"Gaara's Bond","183":"Naruto: Outbreak","184":"Deploy! Team Tenten","185":"Animal District","186":"Ah, the Medicine of Youth","187":"Gutsy Master and Student: The Training","188":"Record of the Gutsy Ninja Master and Student","189":"Sasuke's Paw Encyclopedia","190":"Naruto and the Old Soldier","191":"Kakashi Love Song","192":"Neji Chronicles","193":"The Man Who Died Twice","194":"The Worst Three-Legged Race","195":"Team 10's Teamwork","196":"Drive Towards Darkness","197":"The Sixth Hokage Danzo","198":"Five Kage Summit's Eve","199":"Enter the Five Kage!","200":"Naruto's Plea","201":"Painful Decision","202":"Racing Lightning","203":"Sasuke's Ninja Way","204":"Power of the Five Kage","205":"Declaration of War","206":"Sakura's Feelings","207":"The Tailed Beast vs. The Tailless Tailed Beast","208":"As One's Friend","209":"Danzo's Right Arm","210":"The Forbidden Visual Jutsu","211":"Danzo Shimura","212":"Sakura's Resolve","213":"Lost Bonds","214":"The Burden","215":"Two Fates","216":"High-Level Shinobi","217":"The Infiltrator","218":"The Five Great Nations Mobilize","219":"Kakashi Hatake, The Hokage","220":"Prophecy of the Great Lord Elder","221":"Storage","222":"The Five Kage's Decision","223":"The Young Man and the Sea","224":"The Ninja of Benisu","225":"The Cursed Ghost Ship","226":"Battleship Island","227":"The Forgotten Island","228":"Fight! Rock Lee!","229":"Eat or Die! Mushrooms from Hell","230":"Revenge of the Shadow Clones","231":"The Closed Route","232":"The Girls Get-Together","233":"Naruto's Imposter","234":"Naruto's Favorite Student","235":"The Kunoichi of Nadeshiko Village","236":"Friends You Can Count On","237":"Ah, My Hero Lady Tsunade!","238":"Sai's Day Off","239":"The Legendary Ino-Shika-Cho Trio","240":"Kiba's Determination","241":"Kakashi, My Eternal Rival!","242":"Naruto's Vow","243":"Land Ahoy! Is This the Island of Paradise?","244":"Killer Bee and Motoi","245":"The Next Challenge! Naruto vs. The Nine Tails!!","246":"The Orange Spark","247":"Target: Nine Tails","248":"The Fourth Hokage's Death Match","249":"Thank You","250":"Battle in Paradise! the Odd Beast vs. the Monster!","251":"The Man Named Kisame","252":"The Angelic Herald of Death","253":"The Bridge to Peace","254":"The Super Secret S-Rank Mission","255":"The Artist Returns","256":"Assemble! Allied Shinobi Forces!","257":"Meeting","258":"Rivals","259":"Rift","260":"Parting","261":"For My Friend","262":"War Begins!","263":"Sai and Shin","264":"Secrets of the Reanimation Jutsu","265":"An Old Nemesis Returns","266":"The First and Last Opponent","267":"The Brilliant Military Advisor of the Hidden Leaf","268":"Battleground!","269":"Forbidden Words","270":"Golden Bonds","271":"Road to Sakura","272":"Mifune vs. Hanzo","273":"True Kindness","274":"The Complete Ino-Shika-Cho Formation!","275":"A Message from the Heart","276":"Attack of the Gedo Statue","277":"Unison Sign","278":"Medic Ninja in Danger","279":"White Zetsu's Trap","280":"Aesthetics of an Artist","281":"The Allied Mom Force!","282":"The Secret Origin of the Ultimate Tag Team!","283":"Two Suns","284":"Helmet Splitter: Jinin Akebino!","285":"User of the Scorch Style: Pakura of the Sand!","286":"Things You Can't Get Back","287":"One Worth Betting On","288":"Danger: Jinpachi and Kushimaru!","289":"The Lightning Blade: Ameyuri Ringo!","290":"Power: Episode 1","291":"Power: Episode 2","292":"Power: Episode 3","293":"Power: Episode 4","294":"Power: Episode 5","295":"Power: Episode Final","296":"Naruto Enters the Battle","297":"A Father's Hope, a Mother's Love","298":"Contact! Naruto vs. Itachi","299":"The Acknowledged One","300":"The Mizukage, the Giant Clam, and the Mirage","301":"Paradox","302":"Terror! the Steam Imp","303":"Ghosts from the Past","304":"The Underworld Transfer Jutsu","305":"The Vengeful","306":"The Heart's Eye","307":"Fade Into the Moonlight","308":"Crescent Moon Night","309":"The A-Rank Mission: Food Fight!","310":"The Fallen Castle","311":"Prologue of Road to Ninja","312":"The Old Master and the Dragon's Eye","313":"Rain Followed by Snow, with Some Lightning","314":"The Sad Sun Shower","315":"Lingering Snow","316":"The Reanimated Allied Forces","317":"Shino vs. Torune","318":"A Hole in the Heart: the Other Jinchuriki","319":"The Soul Living Inside the Puppet","320":"Run, Omoi!","321":"Reinforcements Arrive","322":"Madara Uchiha","323":"The Five Kage Assemble","324":"The Unbreakable Mask and the Shattered Bubble","325":"Jinchuriki vs. Jinchuriki!","326":"Four Tails, the King of Sage Monkeys","327":"Nine Tails","328":"Kurama","329":"Two-Man Team","330":"Promise of Victory","331":"Eyes That See in the Dark","332":"The Will of Stone","333":"The Risks of the Reanimation Jutsu","334":"Sibling Tag Team","335":"To Each Their Own Leaf","336":"Kabuto Yakushi","337":"The Izanami Activated","338":"Izanagi and Izanami","339":"I Will Love You Always","340":"Reanimation Jutsu, Release!","341":"Orochimaru's Return","342":"Secret of the Transportation Technique","343":"Who Are You?","344":"Obito and Madara","345":"I'm in Hell","346":"World of Dreams","347":"Creeping Shadow","348":"The New Akatsuki","349":"Kakashi: Shadow of the ANBU Black Ops – A Mask That Hides the Heart","350":"Kakashi: Shadow of the ANBU Black Ops – Minato's Death","351":"Kakashi: Shadow of the ANBU Black Ops – Hashirama's Cells","352":"Kakashi: Shadow of the ANBU Black Ops – The Rogue Ninja Orochimaru","353":"Kakashi: Shadow of the ANBU Black Ops – Orochimaru's Test Subjects","354":"Kakashi: Shadow of the ANBU Black Ops – Their Own Paths","355":"Kakashi: Shadow of the ANBU Black Ops – The Targeted Sharingan","356":"Kakashi: Shadow of the ANBU Black Ops – A Shinobi of the Leaf","357":"Kakashi: Shadow of the ANBU Black Ops – An Uchiha ANBU","358":"Kakashi: Shadow of the ANBU Black Ops – Coup D'État","359":"Kakashi: Shadow of the ANBU Black Ops – The Night of the Tragedy","360":"Kakashi: Shadow of the ANBU Black Ops – Jonin Leader","361":"Kakashi: Shadow of the ANBU Black Ops – Squad Seven","362":"Kakashi's Resolve","363":"The Allied Shinobi Forces Jutsu","364":"The Ties That Bind","365":"Those Who Dance in the Shadows","366":"The All-Knowing","367":"Hashirama and Madara","368":"Era of Warring States","369":"My True Dream","370":"Sasuke's Answer","371":"Hole","372":"Something to Fill the Hole","373":"Team 7, Assemble!","374":"The New Three-Way Deadlock","375":"Kakashi vs. Obito","376":"The Directive to Take the Nine Tails","377":"Naruto vs. Mecha Naruto","378":"The Ten Tails' Jinchuriki","379":"An Opening","380":"The Day Naruto Was Born","381":"The Divine Tree","382":"A Shinobi's Dream","383":"Pursuing Hope","384":"A Heart Filled With Comrades","385":"Obito Uchiha","386":"I'm Always Watching","387":"The Promise That Was Kept","388":"My First Friend","389":"The Adored Elder Sister","390":"Hanabi's Decision","391":"Madara Uchiha Arises","392":"The Hidden Heart","393":"A True Ending","394":"The New Chunin Exams","395":"The Chunin Exams Begin!","396":"The Three Questions","397":"One Worthy As A Leader","398":"The Night Before the Second Exam","399":"Demon Desert Survival","400":"As a Taijutsu User","401":"The Ultimate","402":"Escape vs. Pursuit","403":"Unwavering Gutsiness","404":"Tenten's Troubles","405":"The Imprisoned Pair","406":"The Place Where I Belong","407":"The Yamanaka Clan: Secret Ninjutsu","408":"The Cursed Puppet","409":"Their Backs","410":"The Hidden Plot Set Into Motion","411":"The Targeted Tailed Beast","412":"Neji’s Judgement","413":"Hopes Entrusted to the Future","414":"On the Brink of Death","415":"The Two Mangekyo","416":"The Formation of Team Minato","417":"You’ll Be My Backup","418":"The Blue Beast vs Six Paths Madara","419":"Papa's Youth","420":"The Eight Inner Gates Formation","421":"The Sage of the Six Paths","422":"The One Who Will Inherit","423":"Naruto's Rival","424":"To Rise Up","425":"The Infinite Dream","426":"The Infinite Tsukuyomi","427":"To the Dream World","428":"Where Tenten Belongs","429":"Killer Bee Rappuden, Part 1","430":"Killer Bee Rappuden, Part 2","431":"To See That Smile, Just One More Time","432":"The Loser Ninja","433":"The Search Mission","434":"Team Jiraiya","435":"Order of Priority","436":"The Masked Man","437":"The Sealed Power","438":"The Rules or a Comrade","439":"The Child of Prophecy","440":"The Caged Bird","441":"Returning Home","442":"The Mutual Path","443":"The Difference in Power","444":"Leaving the Village","445":"Pursuers","446":"Collision","447":"Another Moon","448":"Comrade","449":"The Shinobi Unite","450":"Rival","451":"Itachi's Story - Light and Darkness: Birth and Death","452":"Itachi's Story - Light and Darkness: The Genius","453":"Itachi's Story - Light and Darkness: The Pain of Living","454":"Itachi's Story - Light and Darkness: Shisui's Request","455":"Itachi's Story - Light and Darkness: Moonlit Night","456":"Itachi's Story - Light and Darkness: The Darkness of the Akatsuki","457":"Itachi's Story - Light and Darkness: Partner","458":"Itachi's Story - Light and Darkness: Truth","459":"She of the Beginning","460":"Kaguya Otsutsuki","461":"Hagoromo and Hamura","462":"A Fabricated Past","463":"The No. 1 Most Unpredictable Ninja","464":"Ninshū: The Ninja Creed","465":"Ashura and Indra","466":"The Tumultuous Journey","467":"Ashura's Decision","468":"The Successor","469":"A Special Mission","470":"Connecting Thoughts","471":"The Two of Them...Always","472":"You Better...","473":"The Sharingan Revived","474":"Congratulations","475":"The Final Valley","476":"The Final Battle","477":"Naruto and Sasuke","478":"The Unison Sign","479":"Naruto Uzumaki!!","480":"Naruto and Hinata","481":"Sasuke and Sakura","482":"Gaara and Shikamaru","483":"Jiraiya and Kakashi","484":"Sasuke’s Story: Sunrise, Part 1: The Exploding Human","485":"Sasuke’s Story: Sunrise, Part 2: Coliseum","486":"Sasuke’s Story: Sunrise, Part 3: Fuushin","487":"Sasuke’s Story: Sunrise, Part 4: The Ketsuryugan","488":"Sasuke’s Story: Sunrise, Part 5: The Last One","489":"Shikamaru’s Story, A Cloud Drifting in the Silent Dark, Part 1: The State of Affairs","490":"Shikamaru’s Story, A Cloud Drifting in the Silent Dark, Part 2: Dark Clouds","491":"Shikamaru’s Story, A Cloud Drifting in the Silent Dark, Part 3: Recklessness","492":"Shikamaru’s Story, A Cloud Drifting in the Silent Dark, Part 4: Cloud of Suspicion","493":"Shikamaru’s Story, A Cloud Drifting in the Silent Dark, Part 5: Dawn","494":"Hidden Leaf Story, The Perfect Day for a Wedding, Part 1: Naruto’s Wedding","495":"Hidden Leaf Story, The Perfect Day for a Wedding, Part 2: A Full-Powered Wedding Gift","496":"Hidden Leaf Story, The Perfect Day for a Wedding, Part 3: Steam and Food Pills","497":"Hidden Leaf Story, The Perfect Day for a Wedding, Part 4: The Kazekage’s Wedding Gift","498":"Hidden Leaf Story, The Perfect Day for a Wedding, Part 5: The Last Mission","499":"Hidden Leaf Story, The Perfect Day for a Wedding, Part 6: The Outcome of the Secret Mission","500":"Hidden Leaf Story, The Perfect Day for a Wedding, Part 7: The Message"};
+const TN={c:"Canon",n:"Novela",m:"Mixto",f:"Relleno"};
+const base=new Array(N+1).fill("c");
+const fill=(L,t)=>L.forEach(([a,b])=>{for(let i=a;i<=b;i++)base[i]=t});
+fill(FILLER,"f");fill(NOVEL,"n");fill(MIXED,"m");
+const arcOf=e=>ARCS.find(a=>e>=a[0]&&e<=a[1]);
+
+const KEY="shp-filler-v1";
+let S={cur:"Principal",profiles:{Principal:{w:[],o:{},nov:true,mix:true}}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.profiles)S=s}catch(e){}
+let docRef=null,undo=[],sel=null,saveT=null;
+const P=()=>S.profiles[S.cur];
+const title=e=>(S.titles&&S.titles[e])||TITLES[e]||"";
+const type=e=>P().o[e]||base[e];
+const want=e=>{const t=type(e);return t==="c"||(t==="n"&&P().nov)||(t==="m"&&P().mix)};
+const W=()=>new Set(P().w);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(docRef){clearTimeout(saveT);saveT=setTimeout(()=>docRef.set(JSON.parse(JSON.stringify(S))).then(()=>$("sync").textContent="Guardado en tu cuenta").catch(()=>$("sync").textContent="No se pudo guardar en la cuenta; queda en este navegador"),600)}
+}
+function setW(list,label){undo.push(P().w.slice());if(undo.length>50)undo.shift();P().w=[...new Set(list)].sort((a,b)=>a-b);save();render()}
+
+function nextEp(){const w=W();for(let e=1;e<=N;e++)if(want(e)&&!w.has(e))return e;return null}
+function prevWanted(e){for(let i=e-1;i>=1;i--)if(want(i))return i;return 0}
+
+const map=$("map");
+map.innerHTML=Array.from({length:N},(_,i)=>`<button class="cell" data-e="${i+1}" aria-label="Episodio ${i+1}"></button>`).join("");
+const cells=[...map.children];
+
+function render(){
+  const w=W(),nx=nextEp();
+  $("prof").innerHTML=Object.keys(S.profiles).map(k=>`<option ${k===S.cur?"selected":""}>${esc(k)}</option>`).join("");
+  $("oNov").checked=P().nov;$("oMix").checked=P().mix;
+  cells.forEach((c,i)=>{const e=i+1,t=type(e);c.className="cell "+t+(w.has(e)?" w":"")+(e===nx?" nx":"")+(e===sel?" sel":"");c.title=`Ep. ${e}${title(e)?" · "+title(e):""} · ${TN[t]}${w.has(e)?" · visto":""}`});
+  let tot=0,done=0;for(let e=1;e<=N;e++)if(want(e)){tot++;if(w.has(e))done++}
+  $("sDone").textContent=done;$("sLeft").textContent=tot-done;
+  $("sHrs").textContent=Math.round((tot-done)*23/60)+" h";
+  $("bar").style.width=(tot?done/tot*100:0)+"%";
+  if(nx){
+    const a=arcOf(nx);$("nxNum").textContent="Ep. "+nx;$("nxArc").textContent="Siguiente · "+(a?a[2]:"");
+    $("nxType").textContent=TN[type(nx)];$("nxTitle").textContent=title(nx);$("bWatch").disabled=false;
+    const pv=prevWanted(nx),gap=nx-pv-1;
+    if(pv>0&&gap>0){$("jump").hidden=false;$("jump").textContent=`Salta del ${pv} al ${nx}: te ahorras ${gap} episodio${gap>1?"s":""} de relleno.`}else $("jump").hidden=true;
+  }else{$("nxNum").textContent="¡Terminado!";$("nxArc").textContent="Viste todo lo que importa";$("nxType").textContent="Sigue con Boruto si quieres más";$("nxTitle").textContent="";$("jump").hidden=true;$("bWatch").disabled=true}
+  $("bUndo").disabled=!undo.length;
+  $("arcs").innerHTML=ARCS.map(([a,b,n])=>{let t=0,d=0;for(let e=a;e<=b;e++)if(want(e)){t++;if(w.has(e))d++}
+    const f=t===0;return `<div class="arc ${f?"f":""}"><span class="rg">${a}–${b}</span><div><div class="nm">${esc(n)}</div>${f?"<small>Relleno completo: sáltalo</small>":`<small>${d}/${t} vistos${t<b-a+1?` · ${b-a+1-t} de relleno`:""}</small><div class="pb"><i style="width:${d/t*100}%"></i></div>`}</div><span class="chip ${f?"":"c"}">${f?"Saltar":d===t?"Listo":"Ver"}</span></div>`}).join("");
+  const sk=[];let last=0;for(let e=1;e<=N;e++)if(want(e)){if(e-last>1&&last>0)sk.push([last,e,e-last-1]);last=e}
+  if(last<N)sk.push([last,null,N-last]);
+  $("skips").innerHTML=sk.map(([a,b,g])=>`<div>${a} → <b>${b??"fin"}</b> <span class="note">(−${g})</span></div>`).join("");
+  renderPanel();
+}
+function renderPanel(){
+  const e=sel||nextEp()||N,t=type(e),w=W().has(e),a=arcOf(e);
+  $("pNum").textContent="Ep. "+e;$("pChip").textContent=TN[t];$("pChip").className="chip "+t;
+  $("pArc").textContent=a?a[2]:"";if(document.activeElement!==$("pTitle"))$("pTitle").value=title(e);$("pType").value=t;$("pToggle").textContent=w?"Quitar visto":"Marcar visto";
+}
+
+map.addEventListener("click",ev=>{const c=ev.target.closest(".cell");if(!c)return;sel=+c.dataset.e;render()});
+map.addEventListener("keydown",ev=>{const c=ev.target.closest(".cell");if(!c)return;const cols=getComputedStyle(map).gridTemplateColumns.split(" ").length;
+  const d={ArrowRight:1,ArrowLeft:-1,ArrowDown:cols,ArrowUp:-cols}[ev.key];if(!d)return;ev.preventDefault();const e=Math.min(N,Math.max(1,+c.dataset.e+d));sel=e;render();cells[e-1].focus()});
+$("bWatch").onclick=()=>{const n=nextEp();if(n)setW([...P().w,n])};
+$("bUndo").onclick=()=>{const u=undo.pop();if(u){P().w=u;save();render()}};
+$("pToggle").onclick=()=>{const e=sel||nextEp();if(!e)return;const w=W();w.has(e)?w.delete(e):w.add(e);setW([...w])};
+$("pUpTo").onclick=()=>{const e=sel||nextEp();if(!e)return;const w=W();for(let i=1;i<=e;i++)if(want(i))w.add(i);setW([...w])};
+$("pType").onchange=ev=>{const e=sel||nextEp();if(!e)return;const v=ev.target.value;if(v===base[e])delete P().o[e];else P().o[e]=v;save();render()};
+$("oNov").onchange=ev=>{P().nov=ev.target.checked;save();render()};
+$("oMix").onchange=ev=>{P().mix=ev.target.checked;save();render()};
+$("prof").onchange=ev=>{S.cur=ev.target.value;undo=[];sel=null;save();render()};
+
+const setT=(e,v)=>{S.titles=S.titles||{};if(v&&v!==TITLES[e])S.titles[e]=v;else delete S.titles[e]};
+$("pSaveT").onclick=()=>{const e=sel||nextEp();if(!e)return;setT(e,$("pTitle").value.trim());save();render()};
+$("pTitle").onkeydown=ev=>{if(ev.key==="Enter")$("pSaveT").click()};
+const dImp=$("dImp");$("bImp").onclick=()=>{$("imp").value="";dImp.returnValue="";dImp.showModal()};$("iNo").onclick=()=>dImp.close("no");
+dImp.onclose=()=>{if(dImp.returnValue!=="ok")return;let n=0;for(const l of $("imp").value.split(/\r?\n/)){const m=l.match(/^\s*(?:ep(?:isodio|isode)?\.?\s*)?(\d{1,3})\s*[.:)\-–—\t ]\s*(.+)$/i);if(m&&+m[1]>=1&&+m[1]<=N){setT(+m[1],m[2].trim().slice(0,120));n++}}save();render();$("sync").textContent=n+" títulos importados"};
+const dlg=$("dlg");
+function ask(t,p,input,cb){$("dT").textContent=t;$("dP").textContent=p;$("dIn").hidden=!input;$("dIn").value="";dlg.returnValue="";
+  dlg.onclose=()=>{if(dlg.returnValue==="ok")cb($("dIn").value.trim())};dlg.showModal();if(input)$("dIn").focus()}
+$("dNo").onclick=()=>dlg.close("no");
+$("bNew").onclick=()=>ask("Nuevo perfil","Cada perfil lleva su propio progreso.",true,v=>{if(!v)return;if(!S.profiles[v])S.profiles[v]={w:[],o:{},nov:true,mix:true};S.cur=v;undo=[];save();render()});
+$("bReset").onclick=()=>ask("¿Reiniciar progreso?",`Se borran los episodios vistos del perfil "${S.cur}". Puedes deshacerlo justo después.`,false,()=>setW([]));
+
+render();
+
+$("bBak").onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$("sync").textContent="Respaldo copiado: pégalo en Notas o donde quieras"}catch(e){$("sync").textContent="No se pudo copiar"}};
+const dRes=$("dRes");$("bRes").onclick=()=>{$("resT").value="";dRes.returnValue="";dRes.showModal()};$("rNo").onclick=()=>dRes.close("no");
+dRes.onclose=()=>{if(dRes.returnValue!=="ok")return;try{const v=JSON.parse($("resT").value);if(!v||!v.profiles||!v.profiles[v.cur])throw 0;S=v;undo=[];sel=null;save();render();$("sync").textContent="Respaldo restaurado"}catch(e){$("sync").textContent="Ese texto no es un respaldo válido"}};
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
